@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhaleRadar AI 🐋🛰️</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f0ff;
+            --neon-purple: #9d4edd;
+            --dark-bg: #0a0a12;
+            --panel-bg: #121225;
+        }
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 50%, #1a1a3a 0%, #0a0a12 100%);
+        }
+        .container {
+            width: 90%;
+            max-width: 650px;
+            background: var(--panel-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            text-align: center;
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+        .subtitle {
+            color: #8888b0;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .input-group {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            color: var(--neon-blue);
+            margin-bottom: 8px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(157, 78, 221, 0.5);
+            filter: brightness(1.1);
+        }
+        .loading {
+            display: none;
+            margin: 20px 0;
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        #result-box {
+            display: none;
+            margin-top: 30px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--neon-blue);
+            white-space: pre-wrap;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WhaleRadar AI 🐋</h1>
+        <div class="subtitle">Autonomous On-Chain Agent / Smart Money Intelligence</div>
+        
+        <div class="input-group">
+            <label for="wallet">Target Ethereum Wallet Address</label>
+            <input type="text" id="wallet" placeholder="0x..." value="0x742d35Cc6634C0532925a3b844Bc454e4438f44e">
+        </div>
+        
+        <button onclick="scanWhale()">Launch Quantum Scan</button>
+        
+        <div class="loading" id="loader">⚡ SCANNING BLOCKCHAIN LEDGER... ⚡</div>
+        <div id="result-box"></div>
+    </div>
+
+    <script>
+        async function scanWhale() {
+            const walletInput = document.getElementById('wallet').value;
+            const loader = document.getElementById('loader');
+            const resultBox = document.getElementById('result-box');
+            
+            if(!walletInput.startsWith('0x') || walletInput.length !== 42) {
+                alert('Invalid Ethereum Address. Must start with 0x and be 42 characters.');
+                return;
+            }
+            
+            loader.style.display = 'block';
+            resultBox.style.display = 'none';
+            
+            // Симулируем On-Chain транзакции при отправке с фронта
+            const payload = {
+                wallet_address: walletInput,
+                recent_transactions: [
+                    { tx_hash: "0x9f83...a12c", from_address: walletInput, to_address: "0xE592...fee", value_eth: 750.0, platform: "Uniswap V3" },
+                    { tx_hash: "0x4b21...f39d", from_address: walletInput, to_address: "0xdAC1...ec7", value_eth: 0.0, platform: "Tether Contract" }
+                ]
+            };
+            
+            try {
+                const response = await fetch('/analyze-wallet', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                
+                loader.style.display = 'none';
+                resultBox.style.display = 'block';
+                resultBox.innerText = data.whale_radar_analysis;
+            } catch (error) {
+                loader.style.display = 'none';
+                alert('Error connecting to AI Agent Node.');
+            }
+        }
+    </script>
+</body>
+</html>
